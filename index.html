@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple Registration Form</title>
+</head>
+<body>
+  <h2>Registration Form</h2>
+
+  <form id="myForm">
+    <label>Name:</label><br>
+    <input type="text" id="name"><br>
+    <span id="nameError" style="color:red"></span><br>
+
+    <label>Email:</label><br>
+    <input type="text" id="email"><br>
+    <span id="emailError" style="color:red"></span><br>
+
+    <label>Password:</label><br>
+    <input type="password" id="password"><br>
+    <span id="passwordError" style="color:red"></span><br><br>
+
+    <button type="submit" id="submitBtn" disabled>Submit</button>
+  </form>
+
+  <script>
+    // Get all input fields and button
+    const nameInput = document.getElementById("name");
+    const emailInput = document.getElementById("email");
+    const passwordInput = document.getElementById("password");
+    const submitBtn = document.getElementById("submitBtn");
+
+    // Get error message spans
+    const nameError = document.getElementById("nameError");
+    const emailError = document.getElementById("emailError");
+    const passwordError = document.getElementById("passwordError");
+
+    // Function to check all fields
+    function validateForm() {
+      let valid = true;
+
+      // Check name
+      if (nameInput.value.trim() === "") {
+        nameError.textContent = "Name cannot be empty";
+        valid = false;
+      } else {
+        nameError.textContent = "";
+      }
+
+      // Check email (simple pattern)
+      const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+      if (!emailPattern.test(emailInput.value.trim())) {
+        emailError.textContent = "Invalid email address";
+        valid = false;
+      } else {
+        emailError.textContent = "";
+      }
+
+      // Check password
+      if (passwordInput.value.length < 6) {
+        passwordError.textContent = "Password must be at least 6 characters";
+        valid = false;
+      } else {
+        passwordError.textContent = "";
+      }
+
+      // Enable or disable the submit button
+      submitBtn.disabled = !valid;
+    }
+
+    // Run validation when user types in any field
+    nameInput.addEventListener("input", validateForm);
+    emailInput.addEventListener("input", validateForm);
+    passwordInput.addEventListener("input", validateForm);
+
+    // Prevent form from refreshing the page
+    document.getElementById("myForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      alert("Form submitted successfully!");
+    });
+  </script>
+</body>
+</html>
